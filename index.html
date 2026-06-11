@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D66ダイスローラー</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+
+        #result {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #detail {
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>D66ダイスローラー</h2>
+
+    <div id="result">--</div>
+
+    <button onclick="rollD66()">D66を振る</button>
+
+    <div id="detail"></div>
+
+    <script>
+        function rollD66() {
+            const die1 = Math.floor(Math.random() * 6) + 1;
+            const die2 = Math.floor(Math.random() * 6) + 1;
+
+            const result = die1 * 10 + die2;
+
+            document.getElementById("result").textContent = result;
+            document.getElementById("detail").textContent =
+                `十の位: ${die1}　 一の位: ${die2}`;
+        }
+    </script>
+
+</body>
+</html>
